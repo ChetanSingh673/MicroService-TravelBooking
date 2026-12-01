@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-postgres
+  namespace: travel-booking
+spec:
+  policyTypes:
+    - Ingress
+  podSelector:             # What are the pods on which this Ingress network policy will be applicable. And we supply that using the Pod selector field.
+    matchLabels:           # Ingress network policy uss pod pe lag raha hai jis bhi pod selector pe label hai "app: postgres".
+      app: postgres
+  ingress:
+    - from:                        # yaha pe hum bata rahe hai ki konse pods allowed to communicate with the DB pod se. jispe label honge like
+        - podSelector:             # "app: user-service, app: search-service, app: booking-service, app: payment-service, app: notification-service".
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - user-service
+                  - search-service
+                  - booking-service
+                  - payment-service
+                  - notification-service
+      ports:
+        - protocol: TCP
+          port: 5432
