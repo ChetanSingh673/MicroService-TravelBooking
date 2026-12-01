@@ -883,9 +883,11 @@ kubectl top pods -n travel-booking
 ![Architecture Diagram](screenshot/HPA-Test-CPU-increase-for-booking-microservice.png)
 ![Architecture Diagram](screenshot/HPA-pod-increase.png)
 
-**2. Blue-Green deployment strategy**
+**2. Canary Deployment strategy**
 
-**3. Canary Deployment strategy**
+**3. Blue-Green deployment strategy**
+
+Will do in the future.
 
 ---
 # Delete the EKS Cluster
