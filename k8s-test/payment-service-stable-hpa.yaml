@@ -1,14 +1,14 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: booking-service-autoscaler
+  name: payment-service-stable-hpa
   namespace: travel-booking
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: booking-service-deployment
-  minReplicas: 1
+    name: payment-service-stable-deployment
+  minReplicas: 2
   maxReplicas: 3
   metrics:
   - type: Resource

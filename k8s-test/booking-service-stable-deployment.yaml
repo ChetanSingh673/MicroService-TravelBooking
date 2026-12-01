@@ -1,23 +1,26 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: booking-service-deployment
+  name: booking-service-stable-deployment
   namespace: travel-booking
   labels:
     app: booking-service
+    version: stable
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
-      app: booking-service 
+      app: booking-service
+      version: stable 
   template: 
     metadata:
       labels:
-        app: booking-service    
+        app: booking-service
+        version: stable    
     spec:
       containers:
         - name: booking-service 
-          image: chetansingh673/travel-booking-service:build-1
+          image: chetansingh673/travel-booking-service:v1-build-1
           imagePullPolicy: Always
           ports:
             - containerPort: 3003

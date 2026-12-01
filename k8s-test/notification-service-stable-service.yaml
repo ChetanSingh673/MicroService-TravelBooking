@@ -1,14 +1,16 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: notification-service-service
+  name: notification-service-stable-service
   namespace: travel-booking
   labels:
     app: notificaton-service
+    version: stable
 spec:
   type: ClusterIP
   selector:
     app: notification-service
+    version: stable
   ports:
     - port: 3005
       targetPort: 3005  
