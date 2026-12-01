@@ -24,12 +24,12 @@ metadata:
             {
               "serviceName": "frontend-stable-service",
               "servicePort": "80",
-              "weight": 0
+              "weight": 100
             },
             {
               "serviceName": "frontend-canary-service",
               "servicePort": "80",
-              "weight": 100
+              "weight": 0
             }
           ]
         }
@@ -44,12 +44,12 @@ metadata:
             {
               "serviceName": "user-service-stable-service",
               "servicePort": "3001",
-              "weight": 90
+              "weight": 100
             },
             {
               "serviceName": "user-service-canary-service",
               "servicePort": "3001",
-              "weight": 10
+              "weight": 0
             }
           ]
         }
@@ -64,12 +64,12 @@ metadata:
             {
               "serviceName": "search-service-stable-service",
               "servicePort": "3002",
-              "weight": 90
+              "weight": 100
             },
             {
               "serviceName": "search-service-canary-service",
               "servicePort": "3002",
-              "weight": 10
+              "weight": 0
             }
           ]
         }
@@ -84,12 +84,12 @@ metadata:
             {
               "serviceName": "booking-service-stable-service",
               "servicePort": "3003",
-              "weight": 90
+              "weight": 100
             },
             {
               "serviceName": "booking-service-canary-service",
               "servicePort": "3003",
-              "weight": 10
+              "weight": 0
             }
           ]
         }
@@ -104,12 +104,12 @@ metadata:
             {
               "serviceName": "payment-service-stable-service",
               "servicePort": "3004",
-              "weight": 90
+              "weight": 100
             },
             {
               "serviceName": "payment-service-canary-service",
               "servicePort": "3004",
-              "weight": 10
+              "weight": 0
             }
           ]
         }
@@ -124,12 +124,12 @@ metadata:
             {
               "serviceName": "notification-service-stable-service",
               "servicePort": "3005",
-              "weight": 90
+              "weight": 100
             },
             {
               "serviceName": "notification-service-canary-service",
               "servicePort": "3005",
-              "weight": 10
+              "weight": 0
             }
           ]
         }
