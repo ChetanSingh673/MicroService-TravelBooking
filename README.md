@@ -679,10 +679,6 @@ kubectl create namespace monitoring
 **Install Prometheus and Grafana**
 
 ```bash
-helm install monitoring prometheus-community/kube-prometheus-stack --namespace monitoring
-```
-OR
-```bash
 helm install monitoring prometheus-community/kube-prometheus-stack \
   --namespace monitoring \
   --set 'grafana.grafana\.ini.server.root_url=https://cloudmella.store/grafana/' \
