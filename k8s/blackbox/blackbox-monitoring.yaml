@@ -4,9 +4,9 @@ metadata:
   name: travelbooking-blackbox-dashboard
   namespace: monitoring
   labels:
-    grafana_dashboard: "1"
+    grafana_dashboard: '1'
 data:
-  travelbooking-blackbox-dashboard.json: |
+  travelbooking-blackbox-dashboard.json: |-
     {
       "id": null,
       "uid": "travelbooking-blackbox",
@@ -20,7 +20,7 @@ data:
       ],
       "timezone": "browser",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
       "time": {
         "from": "now-1h",
@@ -50,7 +50,20 @@ data:
         "list": []
       },
       "templating": {
-        "list": []
+        "list": [
+          {
+            "name": "DS_PROMETHEUS",
+            "label": "Prometheus",
+            "type": "datasource",
+            "query": "prometheus",
+            "refresh": 1,
+            "current": {},
+            "options": [],
+            "hide": 0,
+            "includeAll": false,
+            "multi": false
+          }
+        ]
       },
       "panels": [
         {
@@ -373,7 +386,7 @@ data:
         },
         {
           "id": 5,
-          "title": "All application endpoints \u2013 availability",
+          "title": "All application endpoints – availability",
           "type": "timeseries",
           "gridPos": {
             "x": 0,
@@ -392,7 +405,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{instance=~\".*(travel-booking|cloudmella\\\\.store).*\"}",
+              "expr": "probe_success{job=~\"probe/monitoring/travelbooking-(stable|canary)-(frontend|booking|user|search|payment|notification)|travelbooking-frontend\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -416,11 +429,12 @@ data:
               "mode": "multi",
               "sort": "desc"
             }
-          }
+          },
+          "description": "Application probes selected using the actual Probe job labels, plus the public TravelBooking frontend."
         },
         {
           "id": 6,
-          "title": "All application endpoints \u2013 response time",
+          "title": "All application endpoints – response time",
           "type": "timeseries",
           "gridPos": {
             "x": 12,
@@ -439,7 +453,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_duration_seconds{instance=~\".*(travel-booking|cloudmella\\\\.store).*\"} * 1000",
+              "expr": "probe_duration_seconds{job=~\"probe/monitoring/travelbooking-(stable|canary)-(frontend|booking|user|search|payment|notification)|travelbooking-frontend\"} * 1000",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -486,7 +500,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_http_status_code{instance=~\".*(travel-booking|cloudmella\\\\.store).*\"}",
+              "expr": "probe_http_status_code{job=~\"probe/monitoring/travelbooking-(stable|canary)-(frontend|booking|user|search|payment|notification)|travelbooking-frontend\"}",
               "legendFormat": "{{instance}}",
               "range": false,
               "refId": "A",
@@ -527,7 +541,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{instance=~\".*(travel-booking|cloudmella\\\\.store).*\"} == 0",
+              "expr": "probe_success{job=~\"probe/monitoring/travelbooking-(stable|canary)-(frontend|booking|user|search|payment|notification)|travelbooking-frontend\"} == 0",
               "legendFormat": "{{instance}}",
               "range": false,
               "refId": "A",
@@ -568,7 +582,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{instance=~\".*stable.*\"}",
+              "expr": "probe_success{job=~\"probe/monitoring/travelbooking-stable-(frontend|booking|user|search|payment|notification)\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -592,7 +606,8 @@ data:
               "mode": "multi",
               "sort": "desc"
             }
-          }
+          },
+          "description": "Stable microservice probes selected by the actual travelbooking-stable-* job labels."
         },
         {
           "id": 10,
@@ -615,7 +630,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{instance=~\".*canary.*\"}",
+              "expr": "probe_success{job=~\"probe/monitoring/travelbooking-canary-(frontend|booking|user|search|payment|notification)\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -639,7 +654,8 @@ data:
               "mode": "multi",
               "sort": "desc"
             }
-          }
+          },
+          "description": "Canary microservice probes selected by the actual travelbooking-canary-* job labels."
         },
         {
           "id": 11,
@@ -662,7 +678,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_duration_seconds{instance=~\".*(stable|canary).*\"} * 1000",
+              "expr": "probe_duration_seconds{job=~\"probe/monitoring/travelbooking-(stable|canary)-(frontend|booking|user|search|payment|notification)\"} * 1000",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -709,7 +725,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{instance=~\".*(jenkins|sonarqube).*\"}",
+              "expr": "probe_success{job=~\"jenkins-https|sonarqube-https\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -733,7 +749,8 @@ data:
               "mode": "multi",
               "sort": "desc"
             }
-          }
+          },
+          "description": "Jenkins and SonarQube HTTPS probes, selected by their actual job labels."
         },
         {
           "id": 13,
@@ -756,7 +773,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{instance=~\".*cloudmella\\\\.store.*\"}",
+              "expr": "probe_success{job=\"travelbooking-frontend\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -780,7 +797,8 @@ data:
               "mode": "multi",
               "sort": "desc"
             }
-          }
+          },
+          "description": "Public TravelBooking frontend HTTPS probe, job=travelbooking-frontend."
         },
         {
           "id": 14,
@@ -803,7 +821,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_duration_seconds{instance=~\".*(jenkins|sonarqube|cloudmella\\\\.store).*\"} * 1000",
+              "expr": "probe_duration_seconds{job=~\"jenkins-https|sonarqube-https|travelbooking-frontend\"} * 1000",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -850,7 +868,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{job=~\".*dns.*\"}",
+              "expr": "probe_success{job=\"probe/monitoring/travelbooking-dns\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -875,7 +893,7 @@ data:
               "sort": "desc"
             }
           },
-          "description": "Uses Probe job labels containing dns. If this is empty, inspect labels in Explore and adjust the job regex."
+          "description": "DNS Probe resource job label: probe/monitoring/travelbooking-dns."
         },
         {
           "id": 16,
@@ -898,7 +916,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_success{job=~\".*icmp.*\"}",
+              "expr": "probe_success{job=\"probe/monitoring/travelbooking-icmp\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -923,7 +941,7 @@ data:
               "sort": "desc"
             }
           },
-          "description": "Uses Probe job labels containing icmp. ICMP also requires NET_RAW capability and network permission."
+          "description": "ICMP Probe resource job label: probe/monitoring/travelbooking-icmp."
         },
         {
           "id": 17,
@@ -946,7 +964,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "probe_dns_lookup_time_seconds",
+              "expr": "probe_dns_lookup_time_seconds{job=\"probe/monitoring/travelbooking-dns\"}",
               "legendFormat": "{{instance}}",
               "range": true,
               "refId": "A",
@@ -974,7 +992,7 @@ data:
         },
         {
           "id": 18,
-          "title": "Probe duration \u2013 all targets (ms)",
+          "title": "Probe duration – all targets (ms)",
           "type": "timeseries",
           "gridPos": {
             "x": 12,
@@ -1088,7 +1106,7 @@ data:
                 "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "up{job=~\".*blackbox.*|.*probe.*\"}",
+              "expr": "up{job=~\".*probe.*|jenkins-https|sonarqube-https|travelbooking-frontend\"}",
               "legendFormat": "{{instance}}",
               "range": false,
               "refId": "A",
