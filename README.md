@@ -862,8 +862,32 @@ http://localhost:9187/metrics
 * kubernetes 17119 Docs: https://grafana.com/grafana/dashboards/18283-kubernetes-dashboard/
 
 ---
+# Delete the EKS Cluster
 
-## Some test scenarios:
+```bash
+eksctl delete cluster --name chetan-cluster2026 --region ap-south-1 
+```
+---
+# Screenshots
+![Architecture Diagram](screenshot/website1.png)
+![Architecture Diagram](screenshot/website2.png)
+![Architecture Diagram](screenshot/jenkins_job.png)
+![Architecture Diagram](screenshot/jenkins_job_stage.png)
+![Architecture Diagram](screenshot/sonarqube1.png)
+![Architecture Diagram](screenshot/dcoker_image.png)
+![Architecture Diagram](screenshot/argocd.png)
+![Architecture Diagram](screenshot/route53.png)
+![Architecture Diagram](screenshot/LB.png)
+![Architecture Diagram](screenshot/monitoring_15661_3.png)
+![Architecture Diagram](screenshot/monitoring_22523.png)
+
+████████████████████████████████████████████████████████████████████████████████████████
+████████████████████████████████████████████████████████████████████████████████████████
+████████████████████████████████████████████████████████████████████████████████████████
+
+---
+
+## Test Scenarios:
 
 **1. HPA – CPU Stress Testing and Automatic Scaling**
 
@@ -888,24 +912,4 @@ kubectl top pods -n travel-booking
 **3. Blue-Green deployment strategy**
 
 Will do in the future.
-
----
-# Delete the EKS Cluster
-
-```bash
-eksctl delete cluster --name chetan-cluster2026 --region ap-south-1 
-```
----
-# Screenshots
-![Architecture Diagram](screenshot/website1.png)
-![Architecture Diagram](screenshot/website2.png)
-![Architecture Diagram](screenshot/jenkins_job.png)
-![Architecture Diagram](screenshot/jenkins_job_stage.png)
-![Architecture Diagram](screenshot/sonarqube1.png)
-![Architecture Diagram](screenshot/dcoker_image.png)
-![Architecture Diagram](screenshot/argocd.png)
-![Architecture Diagram](screenshot/route53.png)
-![Architecture Diagram](screenshot/LB.png)
-![Architecture Diagram](screenshot/monitoring_15661_3.png)
-![Architecture Diagram](screenshot/monitoring_22523.png)
 
