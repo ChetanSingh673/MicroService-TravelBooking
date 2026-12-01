@@ -909,6 +909,13 @@ kubectl top pods -n travel-booking
 
 **2. Canary Deployment strategy**
 
+Implemented Canary Deployment in the TravelBooking microservices project using Jenkins, Kubernetes, and AWS Application Load Balancer.
+When a developer introduces a new application change, Jenkins builds a new Docker image and deploys it to a separate Canary deployment without disturbing the existing Stable deployment.
+AWS ALB distributes incoming traffic between Stable and Canary versions using weighted target groups. This allows me to validate the new application version with a smaller percentage of traffic.
+Once the Canary version is validated, I use the promote-to-stable option in Jenkins. Instead of rebuilding the image, Jenkins reuses the exact tested Canary image and updates the Stable deployment.
+This approach reduces deployment risk, ensures image consistency, and provides a controlled way to release application updates.
+
+
 **3. Blue-Green deployment strategy**
 
 Will do in the future.
