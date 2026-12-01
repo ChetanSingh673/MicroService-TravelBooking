@@ -1,0 +1,81 @@
+# 1. TravelBooking frontend HTTPS probe
+
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-frontend
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  jobName: travelbooking-frontend
+  interval: 30s
+  scrapeTimeout: 10s
+  module: https_2xx
+
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+
+  targets:
+    staticConfig:
+      labels:
+        application: travelbooking
+        environment: production
+      static:
+        - https://cloudmella.store/
+
+---
+# 2. Jenkins HTTPS probe
+
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: jenkins-https-probe
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  jobName: jenkins-https
+  interval: 30s
+  scrapeTimeout: 10s
+  module: https_2xx
+
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+
+  targets:
+    staticConfig:
+      labels:
+        application: jenkins
+        environment: devops
+      static:
+        - https://jenkins.cloudmella.store/
+
+---
+# 3. SonarQube HTTPS probe
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: sonarqube-https-probe
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  jobName: sonarqube-https
+  interval: 30s
+  scrapeTimeout: 10s
+  module: https_2xx
+
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+
+  targets:
+    staticConfig:
+      labels:
+        application: sonarqube
+        environment: devops
+      static:
+        - https://sonarqube.cloudmella.store/

@@ -1,0 +1,118 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-stable-frontend
+  namespace: monitoring
+  labels:
+    release: monitoring
+    deployment: stable
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - http://frontend-stable-service.travel-booking.svc.cluster.local/
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-stable-user
+  namespace: monitoring
+  labels:
+    release: monitoring
+    deployment: stable
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - http://user-service-stable-service.travel-booking.svc.cluster.local:3001/health
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-stable-search
+  namespace: monitoring
+  labels:
+    release: monitoring
+    deployment: stable
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - http://search-service-stable-service.travel-booking.svc.cluster.local:3002/health
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-stable-booking
+  namespace: monitoring
+  labels:
+    release: monitoring
+    deployment: stable
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - http://booking-service-stable-service.travel-booking.svc.cluster.local:3003/health
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-stable-payment
+  namespace: monitoring
+  labels:
+    release: monitoring
+    deployment: stable
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - http://payment-service-stable-service.travel-booking.svc.cluster.local:3004/health
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-stable-notification
+  namespace: monitoring
+  labels:
+    release: monitoring
+    deployment: stable
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: http_2xx
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - http://notification-service-stable-service.travel-booking.svc.cluster.local:3005/health

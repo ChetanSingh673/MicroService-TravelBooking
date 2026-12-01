@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: travelbooking-icmp
+  namespace: monitoring
+  labels:
+    release: monitoring
+
+spec:
+  interval: 30s
+  scrapeTimeout: 10s
+  module: icmp_ping
+
+  prober:
+    url: blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+
+  targets:
+    staticConfig:
+      static:
+        - cloudmella.store
