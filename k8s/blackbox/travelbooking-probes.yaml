@@ -51,7 +51,7 @@ spec:
         application: jenkins
         environment: devops
       static:
-        - https://jenkins.cloudmella.store/
+        - https://jenkins.cloudmella.store/logins
 
 ---
 # 3. SonarQube HTTPS probe
