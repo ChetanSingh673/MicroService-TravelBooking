@@ -956,6 +956,10 @@ configures Kubernetes Ingress to route incoming HTTPS requests from the AWS ALB 
 
 Add the following paths to the Ingress configuration.
 
+YAML file where configuration is done in the below file 
+
+`monitoring-ingress.yaml`
+
 **Grafana**
 
 ```bash
