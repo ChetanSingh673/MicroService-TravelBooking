@@ -951,6 +951,7 @@ helm install monitoring prometheus-community/kube-prometheus-stack \
 helm pull prometheus-community/kube-prometheus-stack --untar
 ```
 **Kubernetes Ingress Configuration for Grafana, Prometheus using AWS ALB**
+
 configures Kubernetes Ingress to route incoming HTTPS requests from the AWS ALB to the appropriate backend services (Grafana, Prometheus, and Alertmanager) based on their URL paths. This allows all three monitoring applications to be accessed through the same domain, https://cloudmella.store, without exposing separate public ports.
 
 Add the following paths to the Ingress configuration.
@@ -980,6 +981,7 @@ Add the following paths to the Ingress configuration.
 ```
 
 `https://cloudmella.store/prometheus`
+
 `https://cloudmella.store/grafana`
 
 ---
@@ -1083,7 +1085,8 @@ Verify that the PostgreSQL Exporter ServiceMonitor has:
 ```bash
 curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
 ```
-`Output:`
+
+`**Output:**`
 
 {**"status":"success"**,"data":{"resultType":"vector","result":[{"metric":{"__name__":"pg_up","container":"prometheus-postgres-exporter","endpoint":"http","instance":"192.168.18.111:9187","job":"prometheus-exporter-prometheus-postgres-exporter","namespace":"monitoring","pod":"prometheus-exporter-prometheus-postgres-exporter-86c89fbdfmgbkr","service":"prometheus-exporter-prometheus-postgres-exporter"},"value":[1796118331.605,"1"]}]}}
 ```
