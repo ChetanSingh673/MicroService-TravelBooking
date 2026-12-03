@@ -1090,7 +1090,7 @@ Verify that the PostgreSQL Exporter ServiceMonitor has:
 curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
 ```
 
-`**Output:**`
+**`Output:`**
 
 {**"status":"success"**,"data":{"resultType":"vector","result":[{"metric":{"__name__":"pg_up","container":"prometheus-postgres-exporter","endpoint":"http","instance":"192.168.18.111:9187","job":"prometheus-exporter-prometheus-postgres-exporter","namespace":"monitoring","pod":"prometheus-exporter-prometheus-postgres-exporter-86c89fbdfmgbkr","service":"prometheus-exporter-prometheus-postgres-exporter"},"value":[1796118331.605,"1"]}]}}
 ```
