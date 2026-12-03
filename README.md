@@ -616,8 +616,266 @@ helm list -A
 ```bash
 kubectl get deployment -n kube-system aws-load-balancer-controller
 ```
+---
+
+████████████████████████████████████████████████████████████████████████████████████████
+
+# Jenkins & SonarQube – Nginx Reverse Proxy with HTTPS
+
+This explains how to expose Jenkins and SonarQube running on an AWS EC2 instance through custom domain names using Nginx as a Reverse Proxy.
+
+Instead of accessing applications through EC2 public IP addresses and port numbers, we configure domain names with HTTPS.
 
 ---
+
+## **1. Install Nginx**
+
+Install Nginx on the EC2 instance.
+
+```bash
+apt update
+apt install nginx -y
+```
+
+**Enable Nginx to start automatically after system reboot.**
+
+```bash
+systemctl enable nginx
+```
+
+**Start Nginx:**
+
+```bash
+systemctl start nginx
+```
+
+**Verify Nginx status:**
+
+```bash
+systemctl status nginx
+```
+
+---
+
+## **2. Configure Nginx Reverse Proxy**
+
+Create a new Nginx configuration file for Jenkins and SonarQube.
+
+```bash
+vim /etc/nginx/sites-available/jenkins-sonarqube
+```
+
+### Jenkins and SonarQube Configuration
+
+```nginx
+server {
+    listen 80;
+    server_name jenkins.cloudmella.store;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        proxy_read_timeout 90;
+    }
+}
+
+server {
+    listen 80;
+    server_name sonarqube.cloudmella.store;
+
+    location / {
+        proxy_pass http://127.0.0.1:9000;
+
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_read_timeout 90;
+    }
+}
+```
+
+---
+
+## **3. Enable Nginx Configuration**
+
+Create a symbolic link to enable the configuration.
+
+```bash
+ln -s /etc/nginx/sites-available/jenkins-sonarqube /etc/nginx/sites-enabled/
+```
+
+**Test the Nginx configuration.**
+
+```bash
+nginx -t
+```
+
+If the configuration test is successful, reload Nginx.
+
+```bash
+systemctl reload nginx
+```
+
+**Check Nginx status:**
+
+```bash
+systemctl status nginx
+```
+
+**Note:** If the default Nginx site conflicts with your configuration, disable it after verifying that it is not required.
+
+```bash
+rm /etc/nginx/sites-enabled/default
+
+nginx -t
+
+systemctl reload nginx
+```
+
+---
+
+## **4. Configure Route 53 DNS**
+
+Open the AWS Management Console.
+
+**Navigate to:**
+
+Route 53 → Hosted Zones → cloudmella.store
+
+Create the following DNS records.
+
+| **Record Name** | **Record Type** | **Value** |
+|---|---|---|
+| jenkins | A | EC2 Elastic IP |
+| sonarqube | A | EC2 Elastic IP |
+
+Both DNS records should point to the same EC2 Elastic IP address.
+
+### DNS Resolution Verification
+
+Run the following commands:
+
+**Jenkins:**
+
+```bash
+nslookup jenkins.cloudmella.store
+```
+
+**SonarQube:**
+
+```bash
+nslookup sonarqube.cloudmella.store
+```
+
+Both domain names should resolve to the EC2 Elastic IP address.
+
+---
+
+## **5. Install Certbot for SSL**
+
+Install Certbot and its Nginx plugin.
+
+```bash
+apt update
+apt install certbot python3-certbot-nginx -y
+```
+
+Certbot automatically configures SSL certificates and updates the Nginx configuration.
+
+### Generate SSL Certificates
+
+Execute:
+
+```bash
+certbot --nginx -d jenkins.cloudmella.store -d sonarqube.cloudmella.store
+```
+
+Certbot obtains SSL certificates from Let's Encrypt and configures HTTPS in Nginx.
+
+### SSL Certificate Renewal Test
+
+Let's Encrypt certificates are valid for a limited period. Certbot can automatically renew them.
+
+**Test automatic renewal:**
+
+```bash
+certbot renew --dry-run
+```
+
+A successful dry run confirms that the renewal process can work.
+
+### Security Recommendation
+
+Do not expose Jenkins port 8080 or SonarQube port 9000 publicly.
+
+Nginx should handle external HTTP/HTTPS requests and forward them internally to the respective application ports.
+
+---
+
+## **6. Verify Application Access**
+
+After completing the configuration, access both applications through HTTPS.
+
+**Jenkins:**
+
+[https://jenkins.cloudmella.store](https://jenkins.cloudmella.store)
+
+**SonarQube:**
+
+[https://sonarqube.cloudmella.store](https://sonarqube.cloudmella.store)
+
+---
+
+## **7. Useful Troubleshooting Commands**
+
+### View Nginx Error Logs
+
+```bash
+tail -f /var/log/nginx/error.log
+```
+
+### View Nginx Access Logs
+
+```bash
+tail -f /var/log/nginx/access.log
+```
+
+### Check Jenkins Port
+
+```bash
+ss -tulnp | grep 8080
+```
+
+### Check SonarQube Port
+
+```bash
+ss -tulnp | grep 9000
+```
+
+### Check SSL Certificates
+
+```bash
+certbot certificates
+```
+
+### Test SSL Renewal
+
+```bash
+certbot renew --dry-run
+```
+
 
 ████████████████████████████████████████████████████████████████████████████████████████
 
