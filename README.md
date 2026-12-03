@@ -1094,6 +1094,7 @@ curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
 
 `{**"status":"success"**,"data":{"resultType":"vector","result":[{"metric":{"__name__":"pg_up","container":"prometheus-postgres-exporter","endpoint":"http","instance":"192.168.18.111:9187","job":"prometheus-exporter-prometheus-postgres-exporter","namespace":"monitoring","pod":"prometheus-exporter-prometheus-postgres-exporter-86c89fbdfmgbkr","service":"prometheus-exporter-prometheus-postgres-exporter"},"value":[1796118331.605,"1"]}]}}`
 
+---
 
 ![Architecture Diagram](screenshot/monitoring_13115.png)
 
@@ -1153,11 +1154,7 @@ kubectl top pods -n travel-booking
 
 **2. Canary Deployment strategy**
 
-Implemented Canary Deployment in the TravelBooking microservices project using Jenkins, Kubernetes, and AWS Application Load Balancer.
-When a developer introduces a new application change, Jenkins builds a new Docker image and deploys it to a separate Canary deployment without disturbing the existing Stable deployment.
-AWS ALB distributes incoming traffic between Stable and Canary versions using weighted target groups. This allows me to validate the new application version with a smaller percentage of traffic.
-Once the Canary version is validated, I use the promote-to-stable option in Jenkins. Instead of rebuilding the image, Jenkins reuses the exact tested Canary image and updates the Stable deployment.
-This approach reduces deployment risk, ensures image consistency, and provides a controlled way to release application updates.
+Implemented Canary Deployment for my TravelBooking project using Jenkins, Docker, Kubernetes (AWS EKS), and AWS Application Load Balancer (ALB). The main goal is to deploy a new application version without affecting the existing stable version. When I select `canary` in Jenkins, it builds a new Docker image, pushes it to Docker Hub, and deploys it as a separate Canary deployment in Kubernetes. The existing Stable deployment continues running normally. AWS ALB distributes incoming traffic between Stable (60%) and Canary (40%) versions. This helps me test the new version with a small percentage of real traffic. Once the Canary version works successfully, I select `promote-to-stable` in Jenkins. It reuses the same tested Canary Docker image instead of building a new one and updates the Stable deployment. Kubernetes performs a rolling update to replace the old version with the new one. This approach helps me deploy new versions safely, reduce deployment risks, and maintain application availability.
 
 
 **3. Blue-Green deployment strategy**
