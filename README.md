@@ -950,15 +950,37 @@ helm install monitoring prometheus-community/kube-prometheus-stack \
 ```bash
 helm pull prometheus-community/kube-prometheus-stack --untar
 ```
+**Kubernetes Ingress Configuration for Grafana, Prometheus using AWS ALB**
+configures Kubernetes Ingress to route incoming HTTPS requests from the AWS ALB to the appropriate backend services (Grafana, Prometheus, and Alertmanager) based on their URL paths. This allows all three monitoring applications to be accessed through the same domain, https://cloudmella.store, without exposing separate public ports.
 
-**To check whether PostgreSQL is UP or DOWN using Prometheus metrics through its HTTP API.**
+Add the following paths to the Ingress configuration.
+
+**Grafana**
 
 ```bash
-curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
+- path: /grafana
+  pathType: Prefix
+  backend:
+    service:
+      name: monitoring-grafana
+      port:
+        number: 80
 ```
-`Output:`
 
-{**"status":"success"**,"data":{"resultType":"vector","result":[{"metric":{"__name__":"pg_up","container":"prometheus-postgres-exporter","endpoint":"http","instance":"192.168.18.111:9187","job":"prometheus-exporter-prometheus-postgres-exporter","namespace":"monitoring","pod":"prometheus-exporter-prometheus-postgres-exporter-86c89fbdfmgbkr","service":"prometheus-exporter-prometheus-postgres-exporter"},"value":[1796118331.605,"1"]}]}}
+**Prometheus**
+
+```bash
+- path: /prometheus
+  pathType: Prefix
+  backend:
+    service:
+      name: monitoring-kube-prometheus-prometheus
+      port:
+        number: 9090
+```
+
+`https://cloudmella.store/prometheus`
+`https://cloudmella.store/grafana`
 
 ---
 ## PostgreSQL Monitoring using Prometheus Exporter on AWS EKS
@@ -1056,38 +1078,14 @@ Verify that the PostgreSQL Exporter ServiceMonitor has:
 
 ```release: monitoring```
 
-**Step 6: Access PostgreSQL Exporter Metrics**
+**Step 6: To check whether PostgreSQL is UP or DOWN using Prometheus metrics through its HTTP API.**
 
-Run port forwarding in the EC2 terminal:
 ```bash
-kubectl port-forward -n monitoring svc/prometheus-exporter-prometheus-postgres-exporter 9187:80 &
+curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
 ```
-This forwards local EC2 port 9187 to port 80 of the Kubernetes Service, which routes traffic to the exporter container on port 9187.
+`Output:`
 
-Verify PostgreSQL connectivity:
-```bash
-curl -s http://localhost:9187/metrics | grep pg_up
-```
-
-Expected output:
-
-```pg_up 1```
-
-**Result:** pg_up 1 confirms that PostgreSQL Exporter can successfully connect to PostgreSQL
-
-**Step 6: Access Exporter from the Local Windows System**
-
-To access the exporter running on the EC2 instance from your local Windows machine, create an SSH tunnel.
-
-Open PowerShell or Git Bash on your local system and run:
-```bash
-ssh -i "C:\Users\cheta\Downloads\mumbaikey.pem" -N -L 9187:127.0.0.1:9187 ubuntu@3.111.40.249
-```
-Keep this SSH terminal running.
-
-Open another browser window on your Windows system:
-```bash
-http://localhost:9187/metrics
+{**"status":"success"**,"data":{"resultType":"vector","result":[{"metric":{"__name__":"pg_up","container":"prometheus-postgres-exporter","endpoint":"http","instance":"192.168.18.111:9187","job":"prometheus-exporter-prometheus-postgres-exporter","namespace":"monitoring","pod":"prometheus-exporter-prometheus-postgres-exporter-86c89fbdfmgbkr","service":"prometheus-exporter-prometheus-postgres-exporter"},"value":[1796118331.605,"1"]}]}}
 ```
 
 ![Architecture Diagram](screenshot/monitoring_13115.png)
