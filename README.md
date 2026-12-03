@@ -283,9 +283,8 @@ sudo apt install git -y
 ```
 
 ---
-
 # Java
----
+
 Install OpenJDK 21:
 
 ```bash
@@ -952,33 +951,15 @@ helm install monitoring prometheus-community/kube-prometheus-stack \
 helm pull prometheus-community/kube-prometheus-stack --untar
 ```
 
-**Access Prometheus dashboard**
+**To check whether PostgreSQL is UP or DOWN using Prometheus metrics through its HTTP API.**
 
 ```bash
-kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 9090:9090 &
+curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
 ```
+`Output:`
 
-**Connect Windows machine to EC2 using SSH tunneling**
+{**"status":"success"**,"data":{"resultType":"vector","result":[{"metric":{"__name__":"pg_up","container":"prometheus-postgres-exporter","endpoint":"http","instance":"192.168.18.111:9187","job":"prometheus-exporter-prometheus-postgres-exporter","namespace":"monitoring","pod":"prometheus-exporter-prometheus-postgres-exporter-86c89fbdfmgbkr","service":"prometheus-exporter-prometheus-postgres-exporter"},"value":[1796118331.605,"1"]}]}}
 
-```bash
-ssh -i "C:\Users\cheta\Downloads\mumbaikey.pem" -N -L 9090:127.0.0.1:9090 ubuntu@15.207.88.137
-```
-
-**Access Grafana dashboard**
-
-```bash
-kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80 &
-```
-```bash
-kubectl get secret monitoring-grafana -n monitoring \
-  -o jsonpath="{.data.admin-password}" | base64 -d
-echo
-```
-**Connect Windows machine to EC2 using SSH tunneling**
-
-```bash
-ssh -i "C:\Users\cheta\Downloads\mumbaikey.pem" -N -L 3000:127.0.0.1:3000 ubuntu@15.207.88.137
-```
 ---
 ## PostgreSQL Monitoring using Prometheus Exporter on AWS EKS
 
