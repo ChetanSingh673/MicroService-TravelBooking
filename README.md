@@ -989,7 +989,7 @@ YAML file where configuration is done in the below file
 `https://cloudmella.store/grafana`
 
 ---
-## PostgreSQL Monitoring using Prometheus Exporter on AWS EKS
+# PostgreSQL Monitoring using Prometheus Exporter on AWS EKS
 
 **Step1: Configure PostgreSQL Exporter**
 
