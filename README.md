@@ -1132,9 +1132,9 @@ eksctl delete cluster --name chetan-cluster2026 --region ap-south-1
 
 ---
 
-# Test Scenarios:
+# Validation and Testing:
 
-# **1. HPA – CPU Stress Testing And Automatic Scaling**
+## 1. HPA – CPU Stress Testing And Automatic Scaling
 
 The Booking Service CPU utilization is increased by running a continuous CPU stress loop inside the pod. When CPU utilization exceeds the HPA target of 50%, Kubernetes automatically scales up the number of pods.
 Once CPU utilization decreases below 50%, HPA automatically scales down the additional pods after the configured stabilization period.
@@ -1152,13 +1152,13 @@ kubectl top pods -n travel-booking
 ![Architecture Diagram](screenshot/HPA-Test-CPU-increase-for-booking-microservice.png)
 ![Architecture Diagram](screenshot/HPA-pod-increase.png)
 
-# **2. Canary Deployment Strategy**
+## 2. Canary Deployment Strategy
 
-## 1. Objective
+**1. Objective**
 
 Implemented Canary Deployment for my TravelBooking project using Jenkins, Docker, Kubernetes (AWS EKS), and AWS Application Load Balancer (ALB). The main goal is to deploy a new application version without affecting the existing stable version. When I select `canary` in Jenkins, it builds a new Docker image, pushes it to Docker Hub, and deploys it as a separate Canary deployment in Kubernetes. The existing Stable deployment continues running normally. AWS ALB distributes incoming traffic between Stable (60%) and Canary (40%) versions. This helps me test the new version with a small percentage of real traffic. Once the Canary version works successfully, I select `promote-to-stable` in Jenkins. It reuses the same tested Canary Docker image instead of building a new one and updates the Stable deployment. Kubernetes performs a rolling update to replace the old version with the new one. This approach helps me deploy new versions safely, reduce deployment risks, and maintain application availability.
 
-## 2. Deployment rules
+**2. Deployment rules**
 
 These are the two project rules:
 
@@ -1167,7 +1167,7 @@ These are the two project rules:
 
 Promotion must not rebuild a different image. The image tested in Canary is the image promoted to Stable.
 
-## 3. Workflow
+**3. Workflow**
 
 ```text
 Jenkins parameter selection
@@ -1194,7 +1194,7 @@ Jenkins parameter selection
  traffic to Stable and Canary
 ```
 
-## 4. Canary deployment
+**4. Canary deployment**
 
 When `canary` is selected in Jenkins:
 
@@ -1207,7 +1207,7 @@ When `canary` is selected in Jenkins:
 
 The original project description records a traffic split of **Stable 60% / Canary 40%**. Verify the live Ingress annotations or traffic-routing configuration before assuming that split is currently active.
 
-## 5. Promote to Stable
+**5. Promote to Stable**
 
 After Canary validation, select `promote-to-stable` in Jenkins:
 
