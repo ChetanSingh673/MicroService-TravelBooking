@@ -1218,4 +1218,16 @@ After Canary validation, select `promote-to-stable` in Jenkins:
 
 Do not trigger a new image build as part of promotion.
 
+**Direct links to YAML files**
 
+Once you know the actual file paths, use GitHub links in this format:
+
+**Booking Service:**
+
+- [Stable Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/booking-service/booking-service-stable-deployment.yaml)
+- [Canary Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/PATH/booking-service-canary-deployment.yaml)
+- [Stable Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/PATH/booking-service-stable-service.yaml)
+- [Canary Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/PATH/booking-service-canary-service.yaml)
+
+  
+- [ALB Ingress](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/PATH/booking-service-ingress.yaml)
