@@ -1218,4 +1218,4 @@ After Canary validation, select `promote-to-stable` in Jenkins:
 
 Do not trigger a new image build as part of promotion.
 
-`Note:` All Stable and Canary Deployment and Service YAML manifests for the five microservices are available in the [k8s/microservices/](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/microservices) directory.
+**`Note:`** All Stable and Canary Deployment and Service YAML manifests for the five microservices are available in the [k8s/microservices/](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/microservices) directory.
