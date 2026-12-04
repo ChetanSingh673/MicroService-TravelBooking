@@ -1134,7 +1134,7 @@ eksctl delete cluster --name chetan-cluster2026 --region ap-south-1
 
 # Test Scenarios:
 
-# **1. HPA – CPU Stress Testing and Automatic Scaling**
+# **1. HPA – CPU Stress Testing And Automatic Scaling**
 
 The Booking Service CPU utilization is increased by running a continuous CPU stress loop inside the pod. When CPU utilization exceeds the HPA target of 50%, Kubernetes automatically scales up the number of pods.
 Once CPU utilization decreases below 50%, HPA automatically scales down the additional pods after the configured stabilization period.
@@ -1152,7 +1152,7 @@ kubectl top pods -n travel-booking
 ![Architecture Diagram](screenshot/HPA-Test-CPU-increase-for-booking-microservice.png)
 ![Architecture Diagram](screenshot/HPA-pod-increase.png)
 
-# **2. Canary Deployment strategy**
+# **2. Canary Deployment Strategy**
 
 ## 1. Objective
 
