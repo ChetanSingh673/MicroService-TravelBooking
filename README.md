@@ -1218,30 +1218,4 @@ After Canary validation, select `promote-to-stable` in Jenkins:
 
 Do not trigger a new image build as part of promotion.
 
-**Direct links to YAML files**
-
-Once you know the actual file paths, use GitHub links in this format:
-
-*Booking Service:*
-
-- [Stable Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/booking-service/booking-service-stable-deployment.yaml)
-- [Canary Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/booking-service/booking-service-canary-deployment.yaml)
-- [Stable Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/booking-service/booking-service-stable-service.yaml)
-- [Canary Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/booking-service/booking-service-canary-service.yaml)
-
-*Frontens Service*
-
-- [Stable Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/frontend/frontend-stable-deployment.yaml)
-- [Canary Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/frontend/frontend-canary-deployment.yaml)
-- [Stable Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/frontend/frontend-canary-service.yaml)
-- [Canary Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/booking-service/booking-service-canary-service.yaml)
-
-*Notification Service*
-
-- [Stable Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/notification-service/notification-service-stable-deployment.yaml)
-- [Canary Deployment](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/notification-service/notification-service-canary-deployment.yaml)
-- [Stable Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/notification-service/notification-service-stable-service.yaml)
-- [Canary Service](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/k8s/microservices/notification-service/notification-service-canary-service.yaml)
-
-  
-- [ALB Ingress](https://github.com/ChetanSingh673/MicroService-TravelBooking/blob/main/PATH/booking-service-ingress.yaml)
+`Note:` All Stable and Canary Deployment and Service YAML manifests for the five microservices are available in the [k8s/microservices/](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/microservices) directory.
