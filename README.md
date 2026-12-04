@@ -1154,10 +1154,68 @@ kubectl top pods -n travel-booking
 
 **2. Canary Deployment strategy**
 
+## 1. Objective
+
 Implemented Canary Deployment for my TravelBooking project using Jenkins, Docker, Kubernetes (AWS EKS), and AWS Application Load Balancer (ALB). The main goal is to deploy a new application version without affecting the existing stable version. When I select `canary` in Jenkins, it builds a new Docker image, pushes it to Docker Hub, and deploys it as a separate Canary deployment in Kubernetes. The existing Stable deployment continues running normally. AWS ALB distributes incoming traffic between Stable (60%) and Canary (40%) versions. This helps me test the new version with a small percentage of real traffic. Once the Canary version works successfully, I select `promote-to-stable` in Jenkins. It reuses the same tested Canary Docker image instead of building a new one and updates the Stable deployment. Kubernetes performs a rolling update to replace the old version with the new one. This approach helps me deploy new versions safely, reduce deployment risks, and maintain application availability.
 
+## 2. Deployment rules
 
-**3. Blue-Green deployment strategy**
+These are the two project rules:
 
-Will do in the future.
+- **`canary`** = Build a new Docker image and deploy it as Canary.
+- **`promote-to-stable`** = Reuse the tested Canary image and update the Stable Deployment.
+
+Promotion must not rebuild a different image. The image tested in Canary is the image promoted to Stable.
+
+## 3. Workflow
+
+```text
+Jenkins parameter selection
+          |
+          +-------------------------------+
+          |                               |
+          v                               v
+       canary                     promote-to-stable
+          |                               |
+          v                               v
+ Build new Docker image             Reuse tested
+          |                         Canary image
+          v                               |
+ Push image to registry                  v
+          |                         Update Stable
+          v                         Deployment image
+ Deploy Canary                           |
+          |                               v
+          v                         Kubernetes rolling
+ Test Canary version                    update
+          |
+          v
+ ALB routes configured
+ traffic to Stable and Canary
+```
+
+## 4. Canary deployment
+
+When `canary` is selected in Jenkins:
+
+1. Build a new Docker image.
+2. Push the image to Docker Hub.
+3. Deploy the new image using the Canary Kubernetes Deployment.
+4. Keep the Stable Deployment running.
+5. Route the configured percentage of traffic to Canary through the ALB.
+6. Validate the Canary version before promotion.
+
+The original project description records a traffic split of **Stable 60% / Canary 40%**. Verify the live Ingress annotations or traffic-routing configuration before assuming that split is currently active.
+
+## 5. Promote to Stable
+
+After Canary validation, select `promote-to-stable` in Jenkins:
+
+1. Reuse the exact tested Canary image tag.
+2. Update the Stable Deployment to use that image.
+3. Allow Kubernetes to perform the configured rolling update.
+4. Verify the Stable Deployment and application health.
+
+Do not trigger a new image build as part of promotion.
+
 
