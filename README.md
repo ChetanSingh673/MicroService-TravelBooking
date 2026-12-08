@@ -1255,7 +1255,7 @@ Created three separate access levels to provide permissions based on operational
 - Generated ServiceAccount tokens and configured separate kubeconfig files for accessing the cluster with different permission levels.
 - Applied the principle of least privilege by providing only the permissions required for each role.
 
-**Detailed Documentation:** [Kubernetes RBAC Configuration](docs/security/rbac/README.md)
+**Detailed Documentation:** [Kubernetes RBAC Configuration](docs/security/rbac/kubernetes-rbac.md)
 
 **Kubernetes YAML Files:** All RBAC manifests are available in the [`k8s/rbac/`](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/rbac) directory.
 
