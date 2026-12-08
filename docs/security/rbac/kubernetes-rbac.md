@@ -783,13 +783,10 @@ If the Kubernetes cluster is accessed through AWS EKS, the API server endpoint, 
 
 ## 17. GitHub References
 
-**Application Repository:**
+**Documentation Repository:**
 
 [MicroService-TravelBooking](https://github.com/ChetanSingh673/MicroService-TravelBooking)
 
-**Documentation Repository:**
-
-[TravelBooking-Documentation](https://github.com/ChetanSingh673/TravelBooking-Documentation)
 
 **RBAC YAML Manifests:**
 
