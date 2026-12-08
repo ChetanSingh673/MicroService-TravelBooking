@@ -791,17 +791,3 @@ If the Kubernetes cluster is accessed through AWS EKS, the API server endpoint, 
 **RBAC YAML Manifests:**
 
 [RBAC Configuration – k8s/rbac](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/rbac)
-
-**Kubeconfig Files:**
-
-Keep actual kubeconfig files and generated credentials private. If you want to publish examples, commit sanitized templates with placeholders instead.
-
----
-
-## Summary
-
-Implemented Kubernetes RBAC in the TravelBooking microservices project using three separate ServiceAccounts: Admin, General, and Other.
-
-Admin receives full cluster-wide permissions, General receives operational permissions within the `travel-booking` namespace, and Other receives read-only permissions within the same namespace.
-
-Separate Role and ClusterRole configurations, bindings, ServiceAccount tokens, and kubeconfig files provide controlled access to the Kubernetes cluster based on user responsibilities.
