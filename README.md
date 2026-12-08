@@ -1226,4 +1226,10 @@ Do not trigger a new image build as part of promotion.
 
 ## 1. Kubernetes Network Policy – Network Access Validation
 
+**1. Objective**
+
+Implemented Kubernetes Network Policies in my TravelBooking microservices project using Kubernetes (AWS EKS) and AWS VPC CNI to control and restrict network communication between the frontend, five backend microservices, and PostgreSQL database running inside the cluster.
+The main goal is to follow a Default Deny approach, where all incoming and outgoing traffic in the travel-booking namespace is blocked by default. Only explicitly permitted communication is allowed between the frontend microservice, User, Search, Booking, Payment, and Notification microservices, PostgreSQL, Kubernetes DNS (CoreDNS), and Prometheus monitoring.
+This helps prevent unauthorized communication between microservices, restrict database access to authorized backend microservices, and improve network isolation and security across the TravelBooking architecture.
+
 
