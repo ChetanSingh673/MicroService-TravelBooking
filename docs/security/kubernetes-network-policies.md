@@ -579,7 +579,7 @@ After applying the policies, validate the expected communication paths.
 
 **Network Policy YAML Files:**
 
-[View all Network Policy manifests](k8s/network-policies)
+[View all Network Policy manifests](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/network-policies)
 
 **Project Repository:**
 
