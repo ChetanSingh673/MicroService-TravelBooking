@@ -1098,8 +1098,28 @@ curl -s 'https://cloudmella.store/prometheus/api/v1/query?query=pg_up'
 
 ![Architecture Diagram](screenshot/monitoring_13115.png)
 
-
 ---
+
+# Blackbox Monitoring – Application and Endpoint Availability
+
+Implemented Blackbox Exporter monitoring in the TravelBooking microservices project using Prometheus and Kubernetes to monitor application availability and endpoint connectivity.
+
+Configured multiple probe types to monitor public HTTPS endpoints, internal Stable and Canary services, DNS resolution, and ICMP reachability.
+
+**Key Highlights:**
+- Configured five Blackbox probe modules: HTTP, HTTPS, TCP, DNS, and ICMP.
+- Monitors the public TravelBooking website using HTTPS.
+- Monitors Jenkins and SonarQube HTTPS endpoints.
+- Monitors all six Stable endpoints: Frontend and five backend microservices.
+- Monitors all six Canary endpoints: Frontend and five backend microservices.
+- Checks DNS resolution for `cloudmella.store` using Kubernetes DNS.
+- Monitors ICMP reachability of the public domain.
+- Configured Prometheus Probe resources with a 30-second monitoring interval.
+- Uses Prometheus and Grafana to monitor probe results and endpoint availability.
+
+**Detailed Documentation:** [Blackbox Monitoring Configuration](docs/monitoring/blackbox-monitoring.md)
+
+**Kubernetes YAML Files:** All Blackbox Exporter values and Probe configurations are maintained in the [`TravelBooking-Monitoring/`](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/blackbox) directory.
 
 # Dashboard id
 * Node_Exporter 1860 Docs: https://grafana.com/grafana/dashboards/1860-node-exporter-full/
