@@ -1238,7 +1238,7 @@ Implemented Kubernetes Network Policies in the TravelBooking microservices proje
 
 **Detailed Documentation:** [Kubernetes Network Policy – Network Traffic Control](docs/security/kubernetes-network-policies.md)
 
-**Kubernetes YAML Files:** All Network Policy manifests are available in the [`network-policies/`](YOUR_GITHUB_NETWORK_POLICIES_FOLDER_LINK) directory.
+**Kubernetes YAML Files:** All Network Policy manifests are available in the [`network-policies/`](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/network-policies) directory.
 
 ## 2. 
 
