@@ -1,8 +1,50 @@
 # MicroService Travel Booking Website — Setup Guide
 
-TravelBooking is a cloud-native microservices-based travel application where users can search for flights and hotels, make bookings, and process payments — similar to MakeMyTrip or Booking.com.
+## Project Overview
 
-The main focus of this project is to showcase an end-to-end DevOps and DevSecOps lifecycle on Amazon Web Services (AWS), using services such as Amazon EKS, EC2, IAM, EBS, and Route 53, along with tools like Jenkins, Docker, SonarQube, Trivy, Prometheus, Grafana, and Argo CD.
+Developed an end-to-end cloud-native Travel Booking application using a microservices architecture and deployed it on **Amazon EKS (AWS)**.
+
+The application consists of a React.js frontend and five Go-based microservices: User, Search, Booking, Payment, and Notification. PostgreSQL is used as the primary database, with five separate databases for the respective services.
+
+Implemented an end-to-end **DevOps and DevSecOps pipeline** using Jenkins, Docker, SonarQube, Trivy, GitHub, and Argo CD to automate code integration, testing, security scanning, Docker image creation, and Kubernetes deployments.
+
+### Key DevOps Implementations
+
+- **CI/CD Automation:** Created six separate Jenkins pipelines for the frontend and five backend microservices.
+- **Code Quality:** Integrated SonarQube for static code analysis and Quality Gate validation.
+- **Security Scanning:** Integrated Trivy for filesystem and Docker image vulnerability scanning.
+- **Containerization:** Built and managed application Docker images using Docker and Docker Hub.
+- **GitOps:** Implemented continuous deployment using Argo CD to synchronize Kubernetes manifests from GitHub with AWS EKS.
+- **AWS Infrastructure & Application Access:** Deployed the application on Amazon EKS using EC2 worker nodes, IAM, and EBS. Configured AWS Application Load Balancer, Route 53, and AWS Certificate Manager for external access and HTTPS.
+- **Horizontal Pod Autoscaling:** Configured HPA based on CPU and memory utilization to automatically scale application pods.
+- **Canary Deployment:** Implemented Stable and Canary deployments with ALB traffic distribution and Jenkins-based promotion of tested images.
+- **Monitoring:** Implemented Prometheus and Grafana with Node Exporter, Blackbox Exporter, and PostgreSQL Exporter for infrastructure, endpoint, and database monitoring.
+- **Network Security:** Implemented Kubernetes Network Policies to control communication between application components and PostgreSQL.
+- **Kubernetes RBAC:** Configured Admin, General, and Read-only access levels using ServiceAccounts, Roles, ClusterRoles, RoleBindings, and separate kubeconfig files.
+
+### Technology Stack
+
+| Category | Tools & Technologies |
+|---|---|
+| Cloud Platform | AWS (EKS, EC2, IAM, EBS, Route 53, ACM) |
+| Frontend | React.js |
+| Backend | Go |
+| Database | PostgreSQL |
+| CI/CD | Jenkins |
+| Version Control | Git, GitHub |
+| Code Quality | SonarQube |
+| Security Scanning | Trivy |
+| Containerization | Docker, Docker Hub |
+| Orchestration | Kubernetes, AWS EKS |
+| GitOps | Argo CD |
+| Package Management | Helm |
+| Load Balancing | AWS ALB, AWS Load Balancer Controller |
+| Monitoring | Prometheus, Grafana, Node Exporter, Blackbox Exporter, PostgreSQL Exporter |
+| Security | Kubernetes RBAC, Network Policies |
+
+### Project Documentation
+
+Detailed implementation guides, architecture diagrams, configuration files, and validation steps are maintained in the respective documentation sections of this repository.
 
 > **Note:** Replace all `<VERSION>`, `<your-server-ip>`, `<jenkins-ip>`, `<sonar-ip-address>`, and similar placeholders with your actual values.
 
