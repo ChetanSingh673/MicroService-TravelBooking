@@ -1240,5 +1240,24 @@ Implemented Kubernetes Network Policies in the TravelBooking microservices proje
 
 **Kubernetes YAML Files:** All Network Policy manifests are available in the [`network-policies/`](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/network-policies) directory.
 
-## 2. 
+## 2. Kubernetes RBAC – Role-Based Access Control
+
+Implemented Kubernetes RBAC in the TravelBooking project using ServiceAccounts, Roles, ClusterRoles, RoleBindings, and ClusterRoleBindings to manage user access to the EKS cluster.
+
+Created three separate access levels to provide permissions based on operational responsibilities.
+
+**Key Highlights:**
+- **Admin:** Full cluster-wide access to Kubernetes resources.
+- **General:** Operational access within the `travel-booking` namespace, including viewing resources, checking logs, deleting pods, updating deployments, and scaling deployments.
+- **Other (Read-only):** Read-only access to pods, logs, services, endpoints, events, ConfigMaps, deployments, and ReplicaSets.
+- Created separate ServiceAccounts for each access level.
+- Configured RoleBindings and ClusterRoleBindings to associate permissions with the respective ServiceAccounts.
+- Generated ServiceAccount tokens and configured separate kubeconfig files for accessing the cluster with different permission levels.
+- Applied the principle of least privilege by providing only the permissions required for each role.
+
+**Detailed Documentation:** [Kubernetes RBAC Configuration](docs/security/rbac/README.md)
+
+**Kubernetes YAML Files:** All RBAC manifests are available in the [`k8s/rbac/`](https://github.com/ChetanSingh673/MicroService-TravelBooking/tree/main/k8s/rbac) directory.
+
+**Kubeconfig Files:** Separate kubeconfig configurations are maintained for Admin, General, and Other users.
 
