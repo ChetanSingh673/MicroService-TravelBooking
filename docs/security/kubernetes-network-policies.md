@@ -579,7 +579,7 @@ After applying the policies, validate the expected communication paths.
 
 **Network Policy YAML Files:**
 
-[View all Network Policy manifests](YOUR_GITHUB_NETWORK_POLICIES_FOLDER_LINK)
+[View all Network Policy manifests](k8s/network-policies)
 
 **Project Repository:**
 
